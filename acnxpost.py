@@ -90,7 +90,8 @@ def run(wiki):
 
                         xpostusers = []
                         for ul in [user.page_title for user in page.links(namespace=2)]:
-                            if re.search('[:|]' + ul + '[]|}]', announcement) and ul not in authusers:
+                            pattern = '[:|](?i:' + re.escape(ul[0]) + ')' + re.escape(ul[1:]) + '[]|}]'
+                            if re.search(pattern, announcement) and ul not in authusers:
                                 xpostusers.append("User talk:" + ul)
                         for user in xpostusers:
                             xpost(user, announcement, True)
